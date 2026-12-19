@@ -1,52 +1,103 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 
-    <title>Website của Trọng</title>
+<title>Production Dashboard</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            text-align: center;
-            padding: 50px 20px;
-        }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
 
-        h1 {
-            color: #0078d4;
-        }
+h1 {
+    color: #17365d;
+}
 
-        p {
-            font-size: 18px;
-        }
+.dashboard {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
 
-        button {
-            background: #0078d4;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h2 {
+    color: #0078d4;
+}
+
+button {
+    background: #0078d4;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Xin chào!</h1>
+<h1>🏭 Production Dashboard</h1>
+<p>Daily Production Performance</p>
+<p><small>Sample data for demonstration</small></p>
 
-    <h2>Tôi là Nguyễn Hữu Trọng</h2>
+<div class="dashboard">
 
-    <p>Chào mừng đến với website đầu tiên của tôi.</p>
+    <div class="card">
+        <h3>Production Target</h3>
+        <h2 id="target">12000</h2>
+    </div>
 
-    <p>Tôi đang học GitHub và lập trình website.</p>
+    <div class="card">
+        <h3>Actual Production</h3>
+        <h2 id="actual">11250</h2>
+    </div>
 
-    <button onclick="alert('Chào mừng bạn!')">
-        Nhấn vào đây
-    </button>
+    <div class="card">
+        <h3>Achievement Rate</h3>
+        <h2 id="rate">93.75%</h2>
+    </div>
+
+    <div class="card">
+        <h3>Machine Status</h3>
+        <h2>Running</h2>
+    </div>
+
+</div>
+
+<br>
+
+<button onclick="updateProduction()">
+    Update Production
+</button>
+
+<script>
+function updateProduction() {
+    let target = 12000;
+    let actual = 11500;
+
+    let rate = (actual / target) * 100;
+
+    document.getElementById("actual")
+        .innerText = actual;
+
+    document.getElementById("rate")
+        .innerText = rate.toFixed(2) + "%";
+}
+</script>
 
 </body>
 </html>
